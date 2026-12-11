@@ -111,7 +111,7 @@ class LanguageChoices extends StatelessWidget {
   final GuestLanguage selected;
   final ValueChanged<GuestLanguage> onSelected;
 
-  static const _chipsNeedWidth = 560.0;
+  static const _chipsNeedWidth = 420.0;
 
   @override
   Widget build(BuildContext context) => LayoutBuilder(

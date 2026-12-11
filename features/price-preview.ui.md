@@ -8,7 +8,7 @@ Free-form companion to `price-preview.feature`. The feature file says what the o
 - Counts (adults, children aged 7 to 15, children under 7, nights, washing machine uses) are steppers with − and +. At a limit the button is disabled; nothing is typed.
 - Vehicle is a single-choice row of chips: none, camper, caravan, car, tent, motorbike, bicycle.
 - Electricity is a switch.
-- Guest language is a picker showing each language in its own name (English, Deutsch, Nederlands, Français, Polski, Türkçe, Српски). Where seven chips do not fit on one line (narrower than 560 logical pixels), it is a single drop-down with the same names.
+- Guest language is a picker showing each language in its own name (English, Deutsch, Nederlands, Français, Polski, Türkçe, Српски). Where seven chips do not fit on one line (narrower than 420 logical pixels), it is a single drop-down with the same names.
 - Reductions are chips 3 %, 5 %, 10 % (tapping the active chip clears it) plus an own-price field and a "Remove reduction" action while one applies.
 - Own-price field accepts a numeric keyboard; the refusal message "Enter an amount like 40,00" sits directly under it in the error colour.
 - While no price exists the price area shows the hint "Add an adult to see the price."; the own-price field and "Show to guests" are disabled.
