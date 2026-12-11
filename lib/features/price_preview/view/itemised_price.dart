@@ -1,6 +1,7 @@
+import 'dart:math';
+
 import 'package:material_ui/material_ui.dart';
 
-import '../domain/money.dart';
 import '../domain/price_preview.dart';
 import '../domain/quote.dart';
 import '../domain/settlement.dart';
@@ -31,8 +32,9 @@ class ItemisedPrice extends StatelessWidget {
       style: base,
       child: LayoutBuilder(
         builder: (context, constraints) {
-          final grid = _Grid.of(context, base, constraints.maxWidth, _headline(base));
           final shown = quote;
+          final amounts = [for (final line in shown?.lines ?? const <PriceLine>[]) euro(line.amount)];
+          final grid = _Grid.of(context, base, constraints.maxWidth, _headline(base), amounts);
           return SizedBox(
             height: grid.height,
             child: shown == null
@@ -84,9 +86,7 @@ final class _Grid {
   static const lineSlots = 7;
   static const dividerHeight = 17.0;
   static const _rowPadding = 12.0;
-  static const _widestAmount = Money.cents(-9999999);
-
-  factory _Grid.of(BuildContext context, TextStyle base, double width, TextStyle headline) {
+  factory _Grid.of(BuildContext context, TextStyle base, double width, TextStyle headline, List<String> amounts) {
     final scaler = MediaQuery.textScalerOf(context);
     double measure(TextStyle style, String text, {bool wide = false}) {
       final painter = TextPainter(
@@ -108,7 +108,7 @@ final class _Grid {
       lineExtent,
       textLine + _rowPadding,
       measure(headline, 'Ag') + (compact ? textLine : 0) + _rowPadding,
-      measure(base, euro(_widestAmount), wide: true),
+      [0.0, for (final amount in amounts) measure(base, amount, wide: true)].reduce(max),
     );
   }
 
@@ -179,7 +179,13 @@ class _Summary extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final style = headline;
-    final name = Text(label, style: style?.copyWith(fontSize: null), maxLines: 1, overflow: TextOverflow.ellipsis);
+    final labelSize = grid.compact ? grid.base.fontSize : null;
+    final name = Text(
+      label,
+      style: style?.copyWith(fontSize: labelSize),
+      maxLines: 1,
+      overflow: TextOverflow.ellipsis,
+    );
     if (style == null) {
       return SizedBox(
         key: const ValueKey('row'),
