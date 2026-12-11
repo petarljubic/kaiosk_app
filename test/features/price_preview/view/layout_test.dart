@@ -70,6 +70,7 @@ void main() {
       final ends = {for (final text in lineTexts(2)) tester.getTopRight(text).dx};
       expect(starts, hasLength(1), reason: 'worked-out figures start at $starts');
       expect(ends, hasLength(1), reason: 'amounts end at $ends');
+      expect(tester.getTopRight(find.byKey(const ValueKey('headline'))).dx, ends.single);
       expect(tester.takeException(), isNull);
     });
   }

@@ -210,8 +210,9 @@ class _Summary extends StatelessWidget {
               ],
             )
           : Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                Expanded(child: name),
+                Flexible(child: name),
                 Flexible(flex: 3, child: figure),
               ],
             ),
