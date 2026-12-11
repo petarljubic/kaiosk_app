@@ -111,8 +111,8 @@ class _PricePanel extends StatelessWidget {
   Widget build(BuildContext context) {
     final cubit = context.read<PricePreviewCubit>();
     final preview = state.preview;
-    final quote = preview.quote;
     return Card(
+      key: const ValueKey('pricePanel'),
       child: Padding(
         padding: const EdgeInsets.all(16),
         child: Column(
@@ -122,10 +122,16 @@ class _PricePanel extends StatelessWidget {
             const SizedBox(height: 8),
             LanguageChoices(selected: preview.language, onSelected: cubit.chooseLanguage),
             const SizedBox(height: 16),
-            if (quote == null)
-              Text('Add an adult to see the price.', style: Theme.of(context).textTheme.titleLarge)
-            else
-              ItemisedPrice(quote: quote, settlement: preview.settlement!, language: preview.language),
+            ItemisedPrice(
+              quote: preview.quote,
+              settlement: preview.settlement,
+              language: preview.language,
+              placeholder: Text(
+                'Add an adult to see the price.',
+                style: Theme.of(context).textTheme.titleLarge,
+                textAlign: TextAlign.center,
+              ),
+            ),
             const SizedBox(height: 16),
             const ReductionControls(),
             const SizedBox(height: 16),

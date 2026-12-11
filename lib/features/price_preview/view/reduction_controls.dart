@@ -33,8 +33,20 @@ class _ReductionControlsState extends State<ReductionControls> {
         return Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text('Reduction', style: Theme.of(context).textTheme.titleMedium),
-            const SizedBox(height: 8),
+            Row(
+              children: [
+                Expanded(child: Text('Reduction', style: Theme.of(context).textTheme.titleMedium)),
+                Visibility.maintain(
+                  visible: reduction is! NoReduction,
+                  child: TextButton.icon(
+                    key: const ValueKey('removeReduction'),
+                    onPressed: cubit.removeReduction,
+                    icon: const Icon(Icons.close),
+                    label: const Text('Remove reduction'),
+                  ),
+                ),
+              ],
+            ),
             Choices<Percent?>(
               options: Percent.values,
               selected: reduction is PercentOff ? reduction.percent : null,
@@ -44,13 +56,6 @@ class _ReductionControlsState extends State<ReductionControls> {
             ),
             const SizedBox(height: 12),
             _ownPriceRow(cubit, state),
-            if (reduction is! NoReduction)
-              TextButton.icon(
-                key: const ValueKey('removeReduction'),
-                onPressed: cubit.removeReduction,
-                icon: const Icon(Icons.close),
-                label: const Text('Remove reduction'),
-              ),
           ],
         );
       },
@@ -71,6 +76,7 @@ class _ReductionControlsState extends State<ReductionControls> {
               decoration: InputDecoration(
                 labelText: 'Own price',
                 suffixText: '€',
+                helperText: ' ',
                 errorText: state.ownPriceRefused ? 'Enter an amount like 40,00' : null,
               ),
             ),

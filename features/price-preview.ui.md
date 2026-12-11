@@ -8,12 +8,14 @@ Free-form companion to `price-preview.feature`. The feature file says what the o
 - Counts (adults, children aged 7 to 15, children under 7, nights, washing machine uses) are steppers with − and +. At a limit the button is disabled; nothing is typed.
 - Vehicle is a single-choice row of chips: none, camper, caravan, car, tent, motorbike, bicycle.
 - Electricity is a switch.
-- Guest language is a picker showing each language in its own name (English, Deutsch, Nederlands, Français, Polski, Türkçe, Српски).
+- Guest language is a picker showing each language in its own name (English, Deutsch, Nederlands, Français, Polski, Türkçe, Српски). Where seven chips do not fit on one line (narrower than 560 logical pixels), it is a single drop-down with the same names.
 - Reductions are chips 3 %, 5 %, 10 % (tapping the active chip clears it) plus an own-price field and a "Remove reduction" action while one applies.
 - Own-price field accepts a numeric keyboard; the refusal message "Enter an amount like 40,00" sits directly under it in the error colour.
 - While no price exists the price area shows the hint "Add an adult to see the price."; the own-price field and "Show to guests" are disabled.
 - "Start again" is always available, without a confirmation dialog. Right after it, a "Go back to previous party" action appears (for example a snackbar action) until the first input for the next party.
 - Owner-facing labels are always English; only the itemised price panel switches language.
+- The price panel never grows or shrinks while the party, reduction or language changes. The itemised price reserves room for all seven possible lines and for Total, reduction and To pay; the amount to pay always sits at the bottom of that room, and the hint is centred in it. The refusal message and "Remove reduction" take reserved space too.
+- Lines form three aligned columns: label, worked-out figures, amount, with amounts right-aligned in tabular figures. Where the three columns do not fit (narrower than 32 times the text size), the worked-out figures sit under the label in a quieter colour and the amount to pay sits under its label.
 
 ## Guest view
 

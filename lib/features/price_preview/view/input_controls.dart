@@ -111,12 +111,54 @@ class LanguageChoices extends StatelessWidget {
   final GuestLanguage selected;
   final ValueChanged<GuestLanguage> onSelected;
 
+  static const _chipsNeedWidth = 560.0;
+
   @override
-  Widget build(BuildContext context) => Choices<GuestLanguage>(
-        options: GuestLanguage.values,
-        selected: selected,
-        labelOf: (language) => languageNames[language]!,
-        keyOf: (language) => 'language.${language.name}',
-        onSelected: onSelected,
+  Widget build(BuildContext context) => LayoutBuilder(
+        builder: (context, constraints) => constraints.maxWidth < _chipsNeedWidth
+            ? _LanguageMenu(selected: selected, onSelected: onSelected)
+            : Choices<GuestLanguage>(
+                options: GuestLanguage.values,
+                selected: selected,
+                labelOf: (language) => languageNames[language]!,
+                keyOf: (language) => 'language.${language.name}',
+                onSelected: onSelected,
+              ),
+      );
+}
+
+class _LanguageMenu extends StatelessWidget {
+  const _LanguageMenu({required this.selected, required this.onSelected});
+
+  final GuestLanguage selected;
+  final ValueChanged<GuestLanguage> onSelected;
+
+  @override
+  Widget build(BuildContext context) => InputDecorator(
+        key: const ValueKey('language'),
+        decoration: const InputDecoration(
+          prefixIcon: Icon(Icons.translate),
+          border: OutlineInputBorder(),
+          isDense: true,
+        ),
+        child: DropdownButtonHideUnderline(
+          child: DropdownButton<GuestLanguage>(
+            value: selected,
+            isExpanded: true,
+            isDense: true,
+            selectedItemBuilder: (context) => [
+              for (final language in GuestLanguage.values) Text(languageNames[language]!),
+            ],
+            items: [
+              for (final language in GuestLanguage.values)
+                DropdownMenuItem(
+                  key: ValueKey('language.${language.name}'),
+                  value: language,
+                  child: Text(languageNames[language]!),
+                ),
+            ],
+            onChanged: (language) => onSelected(language!),
+          ),
+        ),
       );
 }
