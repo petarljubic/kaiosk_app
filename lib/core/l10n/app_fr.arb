@@ -1,0 +1,19 @@
+{
+  "@@locale": "fr",
+  "languageName": "Français",
+  "vehicle": "{vehicle, select, camper{Camping-car} caravan{Caravane} car{Voiture} tent{Tente} motorbike{Moto} bicycle{Vélo} other{}}",
+  "lineAdults": "{count, plural, one{{count} adulte} other{{count} adultes}}",
+  "lineChildren": "{count, plural, one{{count} enfant (7 à 15 ans)} other{{count} enfants (7 à 15 ans)}}",
+  "lineSmallChildren": "{count, plural, one{{count} enfant (moins de 7 ans)} other{{count} enfants (moins de 7 ans)}}",
+  "lineNights": "{count, plural, one{{count} nuit} other{{count} nuits}}",
+  "lineUses": "{count, plural, one{{count} utilisation} other{{count} utilisations}}",
+  "lineFree": "gratuit",
+  "lineElectricity": "Électricité",
+  "lineWashingMachine": "Machine à laver",
+  "lineTouristTax": "Taxe de séjour",
+  "lineTotal": "Total",
+  "lineReduction": "Réduction",
+  "lineReductionPercent": "Réduction {percent} %",
+  "lineAdjustedPrice": "Prix ajusté",
+  "lineToPay": "À payer"
+}

@@ -1,32 +1,40 @@
+import 'package:equatable/equatable.dart';
+
 import 'money.dart';
 import 'party.dart';
 import 'quote.dart';
 import 'settlement.dart';
+import 'tariff.dart';
 
-enum GuestLanguage { english, german, dutch, french, polish, turkish, serbian }
-
-final class PricePreview {
-  const PricePreview({
+final class PricePreview extends Equatable {
+  const PricePreview(
+    this.tariff, {
     this.party = const Party(),
     this.reduction = const NoReduction(),
-    this.language = GuestLanguage.english,
   });
 
+  final Tariff tariff;
   final Party party;
   final Reduction reduction;
-  final GuestLanguage language;
 
-  Quote? get quote => quoteFor(party);
+  Quote? get quote => quoteFor(party, tariff);
 
   Settlement? get settlement {
     final current = quote;
     return current == null ? null : settle(current.total, reduction);
   }
 
+  PricePreview changeCount(Counter counter, int value) =>
+      withParty(party.withCount(counter, tariff.limits.of(counter).clamp(value)));
+
+  PricePreview chooseVehicle(Vehicle? vehicle) => withParty(party.copyWith(vehicle: () => vehicle));
+
+  PricePreview chooseElectricity(bool wanted) => withParty(party.copyWith(electricity: wanted));
+
   PricePreview withParty(Party changed) => PricePreview(
+        tariff,
         party: changed,
-        reduction: quoteFor(changed) == null ? const NoReduction() : reduction,
-        language: language,
+        reduction: quoteFor(changed, tariff) == null ? const NoReduction() : reduction,
       );
 
   PricePreview choosePercent(Percent percent) {
@@ -39,11 +47,11 @@ final class PricePreview {
 
   PricePreview removeReduction() => _reducedBy(const NoReduction());
 
-  PricePreview withLanguage(GuestLanguage chosen) =>
-      PricePreview(party: party, reduction: reduction, language: chosen);
-
   PricePreview _reducedBy(Reduction chosen) {
     if (quote == null) return this;
-    return PricePreview(party: party, reduction: chosen, language: language);
+    return PricePreview(tariff, party: party, reduction: chosen);
   }
+
+  @override
+  List<Object> get props => [tariff, party, reduction];
 }

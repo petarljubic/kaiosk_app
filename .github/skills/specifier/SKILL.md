@@ -33,6 +33,7 @@ Cover each topic below. Skip a topic only when the request or an earlier answer 
 - validation failures, each with the message or state the actor gets
 - authorization
 - data written and side effects, including sync and exports
+- values that change over time (rates, limits, lists): who changes them and where they come from, so none is hardcoded
 - idempotency: the same action twice
 - concurrency: two actors or devices at once
 - offline, empty, error, and timeout behavior

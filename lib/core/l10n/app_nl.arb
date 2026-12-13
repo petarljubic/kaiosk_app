@@ -1,0 +1,19 @@
+{
+  "@@locale": "nl",
+  "languageName": "Nederlands",
+  "vehicle": "{vehicle, select, camper{Camper} caravan{Caravan} car{Auto} tent{Tent} motorbike{Motor} bicycle{Fiets} other{}}",
+  "lineAdults": "{count, plural, one{{count} volwassene} other{{count} volwassenen}}",
+  "lineChildren": "{count, plural, one{{count} kind (7 t/m 15)} other{{count} kinderen (7 t/m 15)}}",
+  "lineSmallChildren": "{count, plural, one{{count} kind (onder 7)} other{{count} kinderen (onder 7)}}",
+  "lineNights": "{count, plural, one{{count} nacht} other{{count} nachten}}",
+  "lineUses": "{count, plural, one{{count} keer} other{{count} keer}}",
+  "lineFree": "gratis",
+  "lineElectricity": "Elektriciteit",
+  "lineWashingMachine": "Wasmachine",
+  "lineTouristTax": "Toeristenbelasting",
+  "lineTotal": "Totaal",
+  "lineReduction": "Korting",
+  "lineReductionPercent": "Korting {percent} %",
+  "lineAdjustedPrice": "Aangepaste prijs",
+  "lineToPay": "Te betalen"
+}

@@ -1,21 +1,8 @@
-import 'rates.dart';
+import 'package:equatable/equatable.dart';
 
-enum Counter {
-  adults(0, 20),
-  children(0, 20),
-  smallChildren(0, 20),
-  nights(1, 60),
-  washes(0, 20);
+import 'tariff.dart';
 
-  const Counter(this.min, this.max);
-
-  final int min;
-  final int max;
-
-  int clamp(int value) => value.clamp(min, max);
-}
-
-final class Party {
+final class Party extends Equatable {
   const Party({
     this.adults = 0,
     this.children = 0,
@@ -42,33 +29,19 @@ final class Party {
         Counter.washes => washes,
       };
 
-  Party withCount(Counter counter, int value) {
-    final clamped = counter.clamp(value);
-    return _copy(
-      adults: counter == Counter.adults ? clamped : adults,
-      children: counter == Counter.children ? clamped : children,
-      smallChildren: counter == Counter.smallChildren ? clamped : smallChildren,
-      nights: counter == Counter.nights ? clamped : nights,
-      washes: counter == Counter.washes ? clamped : washes,
-    );
-  }
+  Party withCount(Counter counter, int value) => switch (counter) {
+        Counter.adults => copyWith(adults: value),
+        Counter.children => copyWith(children: value),
+        Counter.smallChildren => copyWith(smallChildren: value),
+        Counter.nights => copyWith(nights: value),
+        Counter.washes => copyWith(washes: value),
+      };
 
-  Party withVehicle(Vehicle? chosen) => Party(
-        adults: adults,
-        children: children,
-        smallChildren: smallChildren,
-        vehicle: chosen,
-        electricity: electricity,
-        nights: nights,
-        washes: washes,
-      );
-
-  Party withElectricity(bool wanted) => _copy(electricity: wanted);
-
-  Party _copy({
+  Party copyWith({
     int? adults,
     int? children,
     int? smallChildren,
+    Vehicle? Function()? vehicle,
     bool? electricity,
     int? nights,
     int? washes,
@@ -77,31 +50,12 @@ final class Party {
         adults: adults ?? this.adults,
         children: children ?? this.children,
         smallChildren: smallChildren ?? this.smallChildren,
-        vehicle: vehicle,
+        vehicle: vehicle == null ? this.vehicle : vehicle(),
         electricity: electricity ?? this.electricity,
         nights: nights ?? this.nights,
         washes: washes ?? this.washes,
       );
 
   @override
-  bool operator ==(Object other) =>
-      other is Party &&
-      other.adults == adults &&
-      other.children == children &&
-      other.smallChildren == smallChildren &&
-      other.vehicle == vehicle &&
-      other.electricity == electricity &&
-      other.nights == nights &&
-      other.washes == washes;
-
-  @override
-  int get hashCode => Object.hash(
-        adults,
-        children,
-        smallChildren,
-        vehicle,
-        electricity,
-        nights,
-        washes,
-      );
+  List<Object?> get props => [adults, children, smallChildren, vehicle, electricity, nights, washes];
 }

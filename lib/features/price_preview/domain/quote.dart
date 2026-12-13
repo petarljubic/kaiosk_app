@@ -1,6 +1,8 @@
+import 'package:equatable/equatable.dart';
+
 import 'money.dart';
 import 'party.dart';
-import 'rates.dart';
+import 'tariff.dart';
 
 enum LineItem {
   vehicle,
@@ -12,91 +14,59 @@ enum LineItem {
   touristTax,
 }
 
-sealed class Basis {
-  const Basis();
-
-  int get multiplier;
-}
-
-final class PeoplePerNight extends Basis {
-  const PeoplePerNight(this.people, this.nights);
-
-  final int people;
-  final int nights;
-
-  @override
-  int get multiplier => people * nights;
-}
-
-final class PerNight extends Basis {
-  const PerNight(this.nights);
-
-  final int nights;
-
-  @override
-  int get multiplier => nights;
-}
-
-final class PerUse extends Basis {
-  const PerUse(this.uses);
-
-  final int uses;
-
-  @override
-  int get multiplier => uses;
-}
-
-final class Free extends Basis {
-  const Free(this.people);
-
-  final int people;
-
-  @override
-  int get multiplier => 0;
-}
-
-final class PriceLine {
-  const PriceLine(this.item, this.basis, this.rate, {this.vehicle});
+final class PriceLine extends Equatable {
+  const PriceLine(this.item, this.rate, {this.quantity = 1, this.nights = 1, this.vehicle});
 
   final LineItem item;
-  final Basis basis;
   final Money rate;
+  final int quantity;
+  final int nights;
   final Vehicle? vehicle;
 
-  Money get amount => rate.times(basis.multiplier);
+  Money get amount => rate.times(quantity * nights);
+
+  @override
+  List<Object?> get props => [item, rate, quantity, nights, vehicle];
 }
 
-final class Quote {
+final class Quote extends Equatable {
   const Quote(this.lines);
 
   final List<PriceLine> lines;
 
   Money get total => lines.fold(Money.zero, (sum, line) => sum + line.amount);
+
+  @override
+  List<Object> get props => [lines];
 }
 
-Quote? quoteFor(Party party) {
+Quote? quoteFor(Party party, Tariff tariff) {
   if (party.adults == 0) return null;
+  final nights = party.nights;
   return Quote([
-    ?_vehicleLine(party),
-    PriceLine(LineItem.adults, PeoplePerNight(party.adults, party.nights), Rates.adultPerNight),
+    ?_vehicleLine(party, tariff),
+    PriceLine(LineItem.adults, tariff.adultPerNight, quantity: party.adults, nights: nights),
     if (party.children > 0)
-      PriceLine(LineItem.children, PeoplePerNight(party.children, party.nights), Rates.childPerNight),
-    if (party.smallChildren > 0)
-      PriceLine(LineItem.smallChildren, Free(party.smallChildren), Money.zero),
-    if (party.electricity)
-      PriceLine(LineItem.electricity, PerNight(party.nights), Rates.electricityPerNight),
-    if (party.washes > 0)
-      PriceLine(LineItem.washingMachine, PerUse(party.washes), Rates.washingMachinePerUse),
+      PriceLine(LineItem.children, tariff.childPerNight, quantity: party.children, nights: nights),
+    if (party.smallChildren > 0) PriceLine(LineItem.smallChildren, Money.zero, quantity: party.smallChildren),
+    if (party.electricity) PriceLine(LineItem.electricity, tariff.electricityPerNight, nights: nights),
+    if (party.washes > 0) PriceLine(LineItem.washingMachine, tariff.washingMachinePerUse, quantity: party.washes),
     PriceLine(
       LineItem.touristTax,
-      PeoplePerNight(party.adults + party.children, party.nights),
-      Rates.touristTaxPerPersonPerNight,
+      tariff.touristTaxPerPersonPerNight,
+      quantity: party.adults + party.children,
+      nights: nights,
     ),
   ]);
 }
 
-PriceLine? _vehicleLine(Party party) {
+PriceLine? _vehicleLine(Party party, Tariff tariff) {
   final vehicle = party.vehicle;
   if (vehicle == null) return null;
-  return PriceLine(LineItem.vehicle, PerNight(party.nights), vehicle.ratePerNight, vehicle: vehicle);
+  return PriceLine(
+    LineItem.vehicle,
+    tariff.vehiclePerNight.of(vehicle),
+    nights: party.nights,
+    vehicle: vehicle,
+  );
 }
