@@ -23,6 +23,7 @@
     ],
     "libraries": [
       "flutter_bloc",
+      "equatable",
       "get_it",
       "go_router",
       "go_router_builder",
@@ -30,7 +31,9 @@
       "firebase_core",
       "firebase_auth",
       "cloud_firestore",
-      "mocktail"
+      "mocktail",
+      "intl",
+      "flutter_localizations"
     ],
     "build_tool": "none",
     "package_root": "kaiosk",

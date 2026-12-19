@@ -32,6 +32,10 @@ const _pureDartLibraries = {
   'dart:typed_data',
 };
 
+const _pureDartPackages = ['package:equatable/'];
+
+const _viewFolders = {'logic', 'pages', 'widgets'};
+
 const _allowedLayers = {
   Layer.domain: {Layer.domain},
   Layer.data: {Layer.domain, Layer.data, Layer.core},
@@ -39,6 +43,7 @@ const _allowedLayers = {
 };
 
 final _featureLayer = RegExp(r'^lib/features/([^/]+)/(domain|data|view)/');
+final _viewFolder = RegExp(r'^lib/features/[^/]+/view/([^/]+)/[^/]+\.dart$');
 final _directive = RegExp(
   r'''^\s*(?:import|export|part)\s+['"]([^'"]+)['"]''',
   multiLine: true,
@@ -67,9 +72,23 @@ List<Violation> checkFile(SourceFile file) {
     return [Violation(file.path, 'outside lib/core, lib/main.dart and lib/features/<feature>/{domain,data,view}')];
   }
   return [
-    for (final target in file.imports)
-      ...checkImport(file.path, layer, resolveImport(file.path, target)),
+    ...checkViewFolder(file.path, layer),
+    ...file.imports.expand((target) => checkImport(file.path, layer, resolveImport(file.path, target))),
   ];
+}
+
+List<Violation> checkViewFolder(String path, Layer layer) {
+  if (layer != Layer.view) return const [];
+  final folder = _viewFolder.firstMatch(path)?.group(1);
+  if (folder == null || !_viewFolders.contains(folder)) {
+    return [Violation(path, 'view files live in view/logic (cubits), view/pages (pages) or view/widgets (widgets)')];
+  }
+  final isPage = path.endsWith('_page.dart');
+  final isLogic = path.endsWith('_cubit.dart') || path.endsWith('_state.dart');
+  if (isPage != (folder == 'pages') || isLogic != (folder == 'logic')) {
+    return [Violation(path, 'a *_cubit.dart or *_state.dart belongs in view/logic and a *_page.dart in view/pages')];
+  }
+  return const [];
 }
 
 List<Violation> checkImport(String path, Layer layer, String target) {
@@ -77,7 +96,8 @@ List<Violation> checkImport(String path, Layer layer, String target) {
     return [Violation(path, 'get_it is used only in lib/core/di/ and lib/main.dart')];
   }
   if (target.startsWith('lib/')) return _checkInternal(path, layer, target);
-  if (layer == Layer.domain && !_pureDartLibraries.contains(target)) {
+  final isPureDart = _pureDartLibraries.contains(target) || _pureDartPackages.any(target.startsWith);
+  if (layer == Layer.domain && !isPureDart) {
     return [Violation(path, 'domain may import only pure Dart libraries and domain files, not $target')];
   }
   return const [];
@@ -98,21 +118,16 @@ List<Violation> _checkInternal(String path, Layer layer, String target) {
 }
 
 List<String> directivesIn(String source) =>
-    [for (final match in _directive.allMatches(source)) match.group(1)!];
+    _directive.allMatches(source).map((match) => match.group(1) ?? '').toList();
 
 List<SourceFile> readLibrary(Directory root) {
   final files = root
       .listSync(recursive: true)
       .whereType<File>()
       .where((file) => file.path.endsWith('.dart'));
-  return [
-    for (final file in files)
-      SourceFile(
-        file.path.replaceAll('\\', '/'),
-        directivesIn(file.readAsStringSync()),
-      ),
-  ];
+  return files
+      .map((file) => SourceFile(file.path.replaceAll('\\', '/'), directivesIn(file.readAsStringSync())))
+      .toList();
 }
 
-List<Violation> checkLibrary(Directory root) =>
-    [for (final file in readLibrary(root)) ...checkFile(file)];
+List<Violation> checkLibrary(Directory root) => readLibrary(root).expand(checkFile).toList();

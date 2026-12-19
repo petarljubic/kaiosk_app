@@ -1,0 +1,19 @@
+{
+  "@@locale": "de",
+  "languageName": "Deutsch",
+  "vehicle": "{vehicle, select, camper{Wohnmobil} caravan{Wohnwagen} car{Auto} tent{Zelt} motorbike{Motorrad} bicycle{Fahrrad} other{}}",
+  "lineAdults": "{count, plural, one{{count} Erwachsener} other{{count} Erwachsene}}",
+  "lineChildren": "{count, plural, one{{count} Kind (7 bis 15)} other{{count} Kinder (7 bis 15)}}",
+  "lineSmallChildren": "{count, plural, one{{count} Kind (unter 7)} other{{count} Kinder (unter 7)}}",
+  "lineNights": "{count, plural, one{{count} Nacht} other{{count} Nächte}}",
+  "lineUses": "{count, plural, one{{count} Nutzung} other{{count} Nutzungen}}",
+  "lineFree": "kostenlos",
+  "lineElectricity": "Strom",
+  "lineWashingMachine": "Waschmaschine",
+  "lineTouristTax": "Kurtaxe",
+  "lineTotal": "Gesamt",
+  "lineReduction": "Rabatt",
+  "lineReductionPercent": "Rabatt {percent} %",
+  "lineAdjustedPrice": "Angepasster Preis",
+  "lineToPay": "Zu zahlen"
+}

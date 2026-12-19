@@ -20,7 +20,8 @@ Before any logic, trace the code the feature touches and write down in the reply
 
 - the data shape: the domain types, their fields, and which states are legal
 - its organizing structure: a typed model, a state machine, a table, or a cubit state, chosen over scattered booleans and branches
-- the layer each new file lives in, per `.ai/decisions.json`
+- the layer each new file lives in, per `.ai/decisions.json`, and its folder: `view/logic`, `view/pages` or `view/widgets`
+- where each value that can change comes from: a repository in `data`, never a literal
 - the order of scenarios you will build, each ending in a passing check
 
 Make illegal states unrepresentable in the types. Parse external data at the boundary (drift rows, Firebase documents, user input) and trust the domain types inside.
@@ -41,7 +42,8 @@ Rules while building:
 - Test behavior a user of the code can observe. Do not assert private calls or mock the unit under test.
 - Do not change a test to match a wrong implementation. Do not weaken an existing assertion.
 - Fix the root cause. A guard is a fix only when the state it handles is legitimate.
-- Follow `no-comments`, `code-over-docs`, and `code-health`.
+- Follow `no-comments`, `code-over-docs`, `code-health`, and `flutter-conventions`.
+- Give every `expect` a `reason:` and check one fact per `expect`.
 - Stay inside the layers and dependency rules in `.ai/decisions.json`.
 - Do not add a library that the charter does not already allow. Ask first.
 
@@ -49,7 +51,7 @@ If a scenario cannot be built as written, stop and return to the specifier skill
 
 ## Finish
 
-Run `flutter analyze`, `flutter test`, and `python tools/policy/check_all.py`. All must pass.
+Run `flutter analyze`, `flutter test`, and `python tools/policy/check_all.py`. All must pass. `flutter test` includes `test/architecture`, which checks the layers and the `flutter-conventions` rules.
 
 Report, per scenario: the test name, the failing-before output, and the passing-after output. Then hand off to `verify-output` for this slug. Do not claim the feature is done until verify-output has evidence for every scenario.
 

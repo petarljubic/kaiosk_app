@@ -1,0 +1,19 @@
+{
+  "@@locale": "sr",
+  "languageName": "Српски",
+  "vehicle": "{vehicle, select, camper{Камп-возило} caravan{Камп-приколица} car{Аутомобил} tent{Шатор} motorbike{Мотоцикл} bicycle{Бицикл} other{}}",
+  "lineAdults": "{count, plural, one{{count} одрасла} few{{count} одрасле} other{{count} одраслих}}",
+  "lineChildren": "{count, plural, one{{count} дете (7–15)} few{{count} детета (7–15)} other{{count} деце (7–15)}}",
+  "lineSmallChildren": "{count, plural, one{{count} дете (млађе од 7)} few{{count} детета (млађе од 7)} other{{count} деце (млађе од 7)}}",
+  "lineNights": "{count, plural, one{{count} ноћ} other{{count} ноћи}}",
+  "lineUses": "{count, plural, one{{count} коришћење} other{{count} коришћења}}",
+  "lineFree": "бесплатно",
+  "lineElectricity": "Струја",
+  "lineWashingMachine": "Веш-машина",
+  "lineTouristTax": "Боравишна такса",
+  "lineTotal": "Укупно",
+  "lineReduction": "Попуст",
+  "lineReductionPercent": "Попуст {percent} %",
+  "lineAdjustedPrice": "Коригована цена",
+  "lineToPay": "За плаћање"
+}

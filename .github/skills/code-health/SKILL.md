@@ -23,6 +23,6 @@ Also refuse these patterns:
 - a new behavior dropped into a file that is already over the line budget; extract a module
 - a new framework, layer, or package the charter does not name
 
-Run the language lint command from `.ai/decisions.json` and `python tools/policy/check_all.py`. Both must pass. If a native linter and the policy script disagree, follow the stricter result. Do not suppress the finding.
+Run the language lint command from `.ai/decisions.json`, `python tools/policy/check_all.py`, and `flutter test test/architecture`. All must pass. If a native linter and the policy script disagree, follow the stricter result. Do not suppress the finding.
 
 Hotspots are files that are both complex and frequently changed. You cannot see future change frequency. Treat a file that is already near the line or complexity cap as a hotspot and do not add behavior to it.

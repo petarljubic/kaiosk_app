@@ -1,0 +1,19 @@
+{
+  "@@locale": "tr",
+  "languageName": "Türkçe",
+  "vehicle": "{vehicle, select, camper{Karavan (motorlu)} caravan{Çekme karavan} car{Araba} tent{Çadır} motorbike{Motosiklet} bicycle{Bisiklet} other{}}",
+  "lineAdults": "{count, plural, other{{count} yetişkin}}",
+  "lineChildren": "{count, plural, other{{count} çocuk (7–15 yaş)}}",
+  "lineSmallChildren": "{count, plural, other{{count} çocuk (7 yaş altı)}}",
+  "lineNights": "{count, plural, other{{count} gece}}",
+  "lineUses": "{count, plural, other{{count} kullanım}}",
+  "lineFree": "ücretsiz",
+  "lineElectricity": "Elektrik",
+  "lineWashingMachine": "Çamaşır makinesi",
+  "lineTouristTax": "Turist vergisi",
+  "lineTotal": "Toplam",
+  "lineReduction": "İndirim",
+  "lineReductionPercent": "İndirim {percent} %",
+  "lineAdjustedPrice": "Düzeltilmiş fiyat",
+  "lineToPay": "Ödenecek"
+}

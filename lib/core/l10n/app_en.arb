@@ -1,0 +1,97 @@
+{
+  "@@locale": "en",
+  "languageName": "English",
+  "pricePreviewTitle": "Price preview",
+  "goBackToPreviousParty": "Go back to previous party",
+  "startAgain": "Start again",
+  "counterAdults": "Adults",
+  "counterChildren": "Children aged 7 to 15",
+  "counterSmallChildren": "Children under 7",
+  "counterNights": "Nights",
+  "counterWashes": "Washing machine uses",
+  "vehicleHeading": "Vehicle",
+  "noVehicle": "None",
+  "electricitySwitch": "Electricity",
+  "guestLanguageHeading": "Guest language",
+  "addAnAdult": "Add an adult to see the price.",
+  "showToGuests": "Show to guests",
+  "reductionHeading": "Reduction",
+  "percentChoice": "{percent} %",
+  "@percentChoice": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "ownPriceLabel": "Own price",
+  "currencySymbol": "€",
+  "ownPriceRefused": "Enter an amount like 40,00",
+  "applyOwnPrice": "Apply",
+  "removeReduction": "Remove reduction",
+  "backToOwner": "Back",
+  "vehicle": "{vehicle, select, camper{Camper} caravan{Caravan} car{Car} tent{Tent} motorbike{Motorbike} bicycle{Bicycle} other{}}",
+  "lineAdults": "{count, plural, one{{count} adult} other{{count} adults}}",
+  "@lineAdults": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "lineChildren": "{count, plural, one{{count} child (7 to 15)} other{{count} children (7 to 15)}}",
+  "@lineChildren": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "lineSmallChildren": "{count, plural, one{{count} child (under 7)} other{{count} children (under 7)}}",
+  "@lineSmallChildren": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "lineNights": "{count, plural, one{{count} night} other{{count} nights}}",
+  "@lineNights": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "lineUses": "{count, plural, one{{count} use} other{{count} uses}}",
+  "@lineUses": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@vehicle": {
+    "placeholders": {
+      "vehicle": {
+        "type": "String"
+      }
+    }
+  },
+  "lineFree": "free",
+  "lineElectricity": "Electricity",
+  "lineWashingMachine": "Washing machine",
+  "lineTouristTax": "Tourist tax",
+  "lineTotal": "Total",
+  "lineReduction": "Reduction",
+  "lineReductionPercent": "Reduction {percent} %",
+  "lineAdjustedPrice": "Adjusted price",
+  "lineToPay": "To pay",
+  "@lineReductionPercent": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  }
+}

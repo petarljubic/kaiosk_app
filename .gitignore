@@ -54,3 +54,4 @@ __pycache__/
 node_modules/
 artifacts/
 .venv/
+lib/core/l10n/generated/
