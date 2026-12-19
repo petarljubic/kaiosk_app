@@ -1,11 +1,11 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../../../../core/l10n/guest_locales.dart';
-import '../../../../core/theme/app_theme.dart';
-import '../../domain/settlement.dart';
-import '../logic/price_preview_cubit.dart';
-import 'input_controls.dart';
+import 'package:kaiosk/core/l10n/guest_locales.dart';
+import 'package:kaiosk/core/theme/app_theme.dart';
+import 'package:kaiosk/features/price_preview/domain/settlement.dart';
+import 'package:kaiosk/features/price_preview/view/logic/price_preview_cubit.dart';
+import 'package:kaiosk/features/price_preview/view/widgets/input_controls.dart';
 
 class ReductionControls extends StatefulWidget {
   const ReductionControls({super.key});

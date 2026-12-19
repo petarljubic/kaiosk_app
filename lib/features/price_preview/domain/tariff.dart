@@ -1,6 +1,6 @@
 import 'package:equatable/equatable.dart';
 
-import 'money.dart';
+import 'package:kaiosk/features/price_preview/domain/money.dart';
 
 enum Vehicle { camper, caravan, car, tent, motorbike, bicycle }
 

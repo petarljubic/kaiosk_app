@@ -1,8 +1,8 @@
 import 'package:equatable/equatable.dart';
 
-import 'money.dart';
-import 'party.dart';
-import 'tariff.dart';
+import 'package:kaiosk/features/price_preview/domain/money.dart';
+import 'package:kaiosk/features/price_preview/domain/party.dart';
+import 'package:kaiosk/features/price_preview/domain/tariff.dart';
 
 enum LineItem {
   vehicle,

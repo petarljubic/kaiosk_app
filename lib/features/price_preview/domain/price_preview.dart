@@ -1,10 +1,10 @@
 import 'package:equatable/equatable.dart';
 
-import 'money.dart';
-import 'party.dart';
-import 'quote.dart';
-import 'settlement.dart';
-import 'tariff.dart';
+import 'package:kaiosk/features/price_preview/domain/money.dart';
+import 'package:kaiosk/features/price_preview/domain/party.dart';
+import 'package:kaiosk/features/price_preview/domain/quote.dart';
+import 'package:kaiosk/features/price_preview/domain/settlement.dart';
+import 'package:kaiosk/features/price_preview/domain/tariff.dart';
 
 final class PricePreview extends Equatable {
   const PricePreview(

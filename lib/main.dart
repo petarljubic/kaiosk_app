@@ -1,12 +1,9 @@
-import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:kaiosk/core/di/dependencies.dart';
+import 'package:kaiosk/core/l10n/generated/app_localizations.dart';
+import 'package:kaiosk/core/l10n/guest_locales.dart';
+import 'package:kaiosk/core/router/app_router.dart';
+import 'package:kaiosk/core/theme/app_theme.dart';
 import 'package:material_ui/material_ui.dart';
-
-import 'core/di/dependencies.dart';
-import 'core/l10n/generated/app_localizations.dart';
-import 'core/l10n/guest_locales.dart';
-import 'core/theme/app_theme.dart';
-import 'features/price_preview/view/logic/price_preview_cubit.dart';
-import 'features/price_preview/view/pages/price_preview_page.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -19,17 +16,14 @@ class MainApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
+    return MaterialApp.router(
       title: 'kAIosk',
       theme: AppTheme.light,
       darkTheme: AppTheme.dark,
       locale: ownerLocale,
       localizationsDelegates: AppLocalizations.localizationsDelegates,
       supportedLocales: AppLocalizations.supportedLocales,
-      home: BlocProvider(
-        create: (_) => getIt<PricePreviewCubit>(),
-        child: const PricePreviewPage(),
-      ),
+      routerConfig: appRouter,
     );
   }
 }

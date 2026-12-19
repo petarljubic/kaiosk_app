@@ -1,4 +1,4 @@
-import 'money.dart';
+import 'package:kaiosk/features/price_preview/domain/money.dart';
 
 final _entry = RegExp(r'^(\d{1,5})(?:[.,](\d{1,2}))?$');
 

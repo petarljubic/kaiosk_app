@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
-import 'generated/app_localizations.dart';
+import 'package:kaiosk/core/l10n/generated/app_localizations.dart';
 
 const ownerLocale = Locale('en');
 

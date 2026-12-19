@@ -1,8 +1,8 @@
-import '../../../../core/l10n/generated/app_localizations.dart';
-import '../../domain/quote.dart';
-import '../../domain/settlement.dart';
-import '../../domain/tariff.dart';
-import 'euro_format.dart';
+import 'package:kaiosk/core/l10n/generated/app_localizations.dart';
+import 'package:kaiosk/features/price_preview/domain/quote.dart';
+import 'package:kaiosk/features/price_preview/domain/settlement.dart';
+import 'package:kaiosk/features/price_preview/domain/tariff.dart';
+import 'package:kaiosk/features/price_preview/view/widgets/euro_format.dart';
 
 extension PriceWording on AppLocalizations {
   String vehicleName(Vehicle vehicle) => this.vehicle(vehicle.name);

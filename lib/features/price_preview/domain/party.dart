@@ -1,6 +1,6 @@
 import 'package:equatable/equatable.dart';
 
-import 'tariff.dart';
+import 'package:kaiosk/features/price_preview/domain/tariff.dart';
 
 final class Party extends Equatable {
   const Party({

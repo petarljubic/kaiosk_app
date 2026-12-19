@@ -5,3 +5,11 @@ analyzer:
     - build/**
     - web/**
     - lib/core/l10n/generated/**
+
+linter:
+  rules:
+    - always_use_package_imports
+
+plugins:
+  kaiosk_lints:
+    path: packages/kaiosk_lints

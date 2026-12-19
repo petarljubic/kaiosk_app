@@ -1,9 +1,9 @@
 import 'package:material_ui/material_ui.dart';
 
-import '../../../../core/l10n/generated/app_localizations.dart';
-import '../../../../core/l10n/guest_locales.dart';
-import '../../../../core/theme/app_theme.dart';
-import '../../domain/tariff.dart';
+import 'package:kaiosk/core/l10n/generated/app_localizations.dart';
+import 'package:kaiosk/core/l10n/guest_locales.dart';
+import 'package:kaiosk/core/theme/app_theme.dart';
+import 'package:kaiosk/features/price_preview/domain/tariff.dart';
 
 class CountStepper extends StatelessWidget {
   const CountStepper({

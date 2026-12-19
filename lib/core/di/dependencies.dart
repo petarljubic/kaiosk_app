@@ -1,8 +1,8 @@
 import 'package:get_it/get_it.dart';
 
-import '../../features/price_preview/data/standard_tariff_repository.dart';
-import '../../features/price_preview/domain/tariff.dart';
-import '../../features/price_preview/view/logic/price_preview_cubit.dart';
+import 'package:kaiosk/features/price_preview/data/standard_tariff_repository.dart';
+import 'package:kaiosk/features/price_preview/domain/tariff.dart';
+import 'package:kaiosk/features/price_preview/view/logic/price_preview_cubit.dart';
 
 final getIt = GetIt.instance;
 

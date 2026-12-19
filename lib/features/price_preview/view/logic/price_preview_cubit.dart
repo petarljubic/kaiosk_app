@@ -2,11 +2,11 @@ import 'package:equatable/equatable.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../../../../core/l10n/guest_locales.dart';
-import '../../domain/own_price_entry.dart';
-import '../../domain/price_preview.dart';
-import '../../domain/settlement.dart';
-import '../../domain/tariff.dart';
+import 'package:kaiosk/core/l10n/guest_locales.dart';
+import 'package:kaiosk/features/price_preview/domain/own_price_entry.dart';
+import 'package:kaiosk/features/price_preview/domain/price_preview.dart';
+import 'package:kaiosk/features/price_preview/domain/settlement.dart';
+import 'package:kaiosk/features/price_preview/domain/tariff.dart';
 
 final class PartySnapshot extends Equatable {
   const PartySnapshot(this.preview, this.language);

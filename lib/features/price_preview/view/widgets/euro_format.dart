@@ -1,6 +1,6 @@
 import 'package:intl/intl.dart';
 
-import '../../domain/money.dart';
+import 'package:kaiosk/features/price_preview/domain/money.dart';
 
 final _euro = NumberFormat.currency(locale: 'de', symbol: '€', customPattern: '#,##0.00 ¤');
 

@@ -1,9 +1,9 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../logic/price_preview_cubit.dart';
-import '../widgets/guest_view.dart';
-import '../widgets/owner_view.dart';
+import 'package:kaiosk/features/price_preview/view/logic/price_preview_cubit.dart';
+import 'package:kaiosk/features/price_preview/view/widgets/guest_view.dart';
+import 'package:kaiosk/features/price_preview/view/widgets/owner_view.dart';
 
 class PricePreviewPage extends StatelessWidget {
   const PricePreviewPage({super.key});

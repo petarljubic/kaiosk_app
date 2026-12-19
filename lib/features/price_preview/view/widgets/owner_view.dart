@@ -1,15 +1,15 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../../../../core/l10n/guest_locales.dart';
-import '../../../../core/theme/app_theme.dart';
-import '../../domain/price_preview.dart';
-import '../../domain/tariff.dart';
-import '../logic/price_preview_cubit.dart';
-import 'input_controls.dart';
-import 'itemised_price.dart';
-import 'price_wording.dart';
-import 'reduction_controls.dart';
+import 'package:kaiosk/core/l10n/guest_locales.dart';
+import 'package:kaiosk/core/theme/app_theme.dart';
+import 'package:kaiosk/features/price_preview/domain/price_preview.dart';
+import 'package:kaiosk/features/price_preview/domain/tariff.dart';
+import 'package:kaiosk/features/price_preview/view/logic/price_preview_cubit.dart';
+import 'package:kaiosk/features/price_preview/view/widgets/input_controls.dart';
+import 'package:kaiosk/features/price_preview/view/widgets/itemised_price.dart';
+import 'package:kaiosk/features/price_preview/view/widgets/price_wording.dart';
+import 'package:kaiosk/features/price_preview/view/widgets/reduction_controls.dart';
 
 const _wideLayoutWidth = 900.0;
 

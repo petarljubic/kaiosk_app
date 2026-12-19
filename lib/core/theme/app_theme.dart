@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
-import 'price_styles.dart';
-import 'spacing.dart';
+import 'package:kaiosk/core/theme/price_styles.dart';
+import 'package:kaiosk/core/theme/spacing.dart';
 
 abstract final class AppTheme {
   static final light = _build(Brightness.light, PriceStyles.owner);

@@ -1,11 +1,11 @@
 import 'package:material_ui/material_ui.dart';
 
-import '../../../../core/l10n/guest_locales.dart';
-import '../../../../core/theme/app_theme.dart';
-import '../../domain/quote.dart';
-import '../../domain/settlement.dart';
-import 'euro_format.dart';
-import 'price_wording.dart';
+import 'package:kaiosk/core/l10n/guest_locales.dart';
+import 'package:kaiosk/core/theme/app_theme.dart';
+import 'package:kaiosk/features/price_preview/domain/quote.dart';
+import 'package:kaiosk/features/price_preview/domain/settlement.dart';
+import 'package:kaiosk/features/price_preview/view/widgets/euro_format.dart';
+import 'package:kaiosk/features/price_preview/view/widgets/price_wording.dart';
 
 class ItemisedPrice extends StatelessWidget {
   const ItemisedPrice({

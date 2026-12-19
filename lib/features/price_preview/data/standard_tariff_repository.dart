@@ -1,5 +1,5 @@
-import '../domain/money.dart';
-import '../domain/tariff.dart';
+import 'package:kaiosk/features/price_preview/domain/money.dart';
+import 'package:kaiosk/features/price_preview/domain/tariff.dart';
 
 const standardTariff = Tariff(
   vehiclePerNight: VehicleRates(
